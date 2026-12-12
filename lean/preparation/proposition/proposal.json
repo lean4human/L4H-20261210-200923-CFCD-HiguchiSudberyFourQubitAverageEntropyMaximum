@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take $|\\psi\\rangle\\in(\\mathbb C^2)^{\\otimes4}$ with $\\langle\\psi|\\psi\\rangle=1$.",
+      "id": "unit-state-domain",
+      "lean_fragment": "  (∀ (z : Fin 16 → ℂ), (∑ i, Complex.normSq (z i)) = 1 →\n    hs4AverageEntropy z ≤ 1 + (1/2) * Real.logb 2 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\{X,Y,Z,W\\}=\\{A,B,C,D\\}$, write $\\rho_{XY}=\\operatorname{tr}_{ZW}(|\\psi\\rangle\\langle\\psi|)$",
+      "id": "partial-traces",
+      "lean_fragment": "def hs4CutIndex (cut : Fin 3) : Matrix (Fin 4) (Fin 4) (Fin 16) :=\n  ![!![0, 1, 2, 3; 4, 5, 6, 7; 8, 9, 10, 11; 12, 13, 14, 15],\n    !![0, 1, 4, 5; 2, 3, 6, 7; 8, 9, 12, 13; 10, 11, 14, 15],\n    !![0, 2, 4, 6; 1, 3, 5, 7; 8, 10, 12, 14; 9, 11, 13, 15]] cut\n\ndef hs4Flatten (z : Fin 16 → ℂ) (cut : Fin 3) : Matrix (Fin 4) (Fin 4) ℂ :=\n  fun r b => z (hs4CutIndex cut r b)\n\n/-- Trace the rank-one density matrix over the complementary pair. -/\nnoncomputable def hs4Marginal (z : Fin 16 → ℂ) (cut : Fin 3) : Matrix (Fin 4) (Fin 4) ℂ :=\n  fun r s => ∑ b, hs4Flatten z cut r b * star (hs4Flatten z cut s b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$S(\\rho)=-\\sum_j\\lambda_j\\log_2\\lambda_j$, where the eigenvalues are counted with multiplicity and $0\\log_2 0=0$.",
+      "id": "entropy-in-bits",
+      "lean_fragment": "private theorem hs4MarginalHermitian (z : Fin 16 → ℂ) (cut : Fin 3) :\n    (hs4Marginal z cut).IsHermitian := by\n  have hGram : hs4Marginal z cut = hs4Flatten z cut * (hs4Flatten z cut)ᴴ := by\n    ext r s\n    simp [hs4Marginal, Matrix.mul_apply, Matrix.conjTranspose_apply]\n  rw [hGram]\n  exact (Matrix.posSemidef_self_mul_conjTranspose _).isHermitian\n\n/-- Average of the three marginal von Neumann entropies in bits. -/\nnoncomputable def hs4AverageEntropy (z : Fin 16 → ℂ) : ℝ :=\n  (∑ cut, ∑ i, Real.negMulLog ((hs4MarginalHermitian z cut).eigenvalues i)) /\n    (3 * Real.log 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Complementary pairs of a pure state have equal entropies, so the displayed three-cut average equals the average over all six pairs.",
+      "id": "complementary-pairs",
+      "lean_fragment": "/-- Average of the three marginal von Neumann entropies in bits. -/\nnoncomputable def hs4AverageEntropy (z : Fin 16 → ℂ) : ℝ :=\n  (∑ cut, ∑ i, Real.negMulLog ((hs4MarginalHermitian z cut).eigenvalues i)) /\n    (3 * Real.log 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\frac{S(\\rho_{AB})+S(\\rho_{AC})+S(\\rho_{AD})}{3}\\le 1+\\frac12\\log_2 3.$$",
+      "id": "average-and-global-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∀ (z : Fin 16 → ℂ), (∑ i, Complex.normSq (z i)) = 1 →\n    hs4AverageEntropy z ≤ 1 + (1/2) * Real.logb 2 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|M_4\\rangle=\\frac{1}{\\sqrt{6}}\\left(|0011\\rangle+|1100\\rangle+\\omega\\bigl(|1010\\rangle+|0101\\rangle\\bigr)+\\omega^2\\bigl(|1001\\rangle+|0110\\rangle\\bigr)\\right),\\qquad \\omega=e^{2\\pi i/3}.$$",
+      "id": "explicit-candidate",
+      "lean_fragment": "noncomputable def hs4Phase (d : ℕ) : ℂ :=\n  Complex.exp ((2 * Real.pi / d : ℝ) * Complex.I)\n\n/-- The Higuchi–Sudbery vector in the basis indexed by 8a + 4b + 2c + d. -/\nnoncomputable def hs4M4 (i : Fin 16) : ℂ :=\n  1 / (Real.sqrt 6 : ℂ) *\n    (if i = 3 ∨ i = 12 then 1\n     else if i = 5 ∨ i = 10 then hs4Phase 3\n     else if i = 6 ∨ i = 9 then (hs4Phase 3)^2\n     else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The normalized Higuchi–Sudbery state $|M_4\\rangle$ below attains this value.",
+      "id": "exact-attainment",
+      "lean_fragment": "  (∃ _ : (∑ i, Complex.normSq (hs4M4 i)) = 1,\n    hs4AverageEntropy hs4M4 = 1 + (1/2) * Real.logb 2 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06b45b0e4ea1b1bf246cb122183cb5d079b2bacc",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives an upper bound for every normalized pure state of four labelled qubits. The bound is one plus half the base two logarithm of three bits, and the displayed Higuchi–Sudbery state attains it.",
+      "credit": "A. Higuchi and A. Sudbery posed the global maximization problem in the third section of their paper. They calculated the entropy of their candidate, proved stationarity and reported numerical evidence. The fixed Trureturing theorem establishes the global upper bound and equality at the candidate.",
+      "motivation": "The six pairs of qubits cannot all have maximally mixed reduced states. The greatest possible average marginal entropy measures how much entanglement a single pure state can share across the balanced cuts.",
+      "statement": "Let $|\\psi\\rangle$ be any normalized pure state of four labelled qubits $A,B,C,D$. For each pair $XY$, let $\\rho_{XY}$ be its reduced density matrix and let $S(\\rho_{XY})$ be its von Neumann entropy in bits. Determine the maximum of the average entropy. In the sharp form proposed by Higuchi and Sudbery, prove that\n\n$$\\frac{S(\\rho_{AB})+S(\\rho_{AC})+S(\\rho_{AD})}{3}\\le 1+\\frac12\\log_2 3.$$\n\nThe normalized Higuchi–Sudbery state $|M_4\\rangle$ below attains this value.\n\n$$|M_4\\rangle=\\frac{1}{\\sqrt{6}}\\left(|0011\\rangle+|1100\\rangle+\\omega\\bigl(|1010\\rangle+|0101\\rangle\\bigr)+\\omega^2\\bigl(|1001\\rangle+|0110\\rangle\\bigr)\\right),\\qquad \\omega=e^{2\\pi i/3}.$$",
+      "title": "Higuchi–Sudbery maximum of the average two-qubit entropy of a four-qubit pure state"
+    },
+    "zh": {
+      "contribution": "形式化目标给出对任意归一化的有标号四量子比特纯态均成立的上界。这个上界以比特计，等于一加上以二为底的三的对数的一半，并由所列 Higuchi–Sudbery 态达到。",
+      "credit": "A. Higuchi 和 A. Sudbery 在原论文第三节提出全局最优化问题，算出候选态的熵，证明其驻定性并报告数值证据。固定版本的 Trureturing 定理证明全局上界和该态精确取等。",
+      "motivation": "四量子比特纯态的六个双比特约化态无法同时达到最大混合。求平均约化熵的最大值，可以刻画同一纯态在三种二对二划分下平均能达到的纠缠程度。",
+      "statement": "设 $|\\psi\\rangle$ 为四个有标号量子比特 $A,B,C,D$ 的任意归一化纯态。对每一对 $XY$，记其约化密度矩阵为 $\\rho_{XY}$，其以比特为单位的冯·诺伊曼熵为 $S(\\rho_{XY})$。求平均熵的最大值。按 Higuchi 和 Sudbery 给出的候选态所确定的精确形式，证明\n\n$$\\frac{S(\\rho_{AB})+S(\\rho_{AC})+S(\\rho_{AD})}{3}\\le 1+\\frac12\\log_2 3.$$\n\n下面的归一化 Higuchi–Sudbery 态 $|M_4\\rangle$ 达到此值。\n\n$$|M_4\\rangle=\\frac{1}{\\sqrt{6}}\\left(|0011\\rangle+|1100\\rangle+\\omega\\bigl(|1010\\rangle+|0101\\rangle\\bigr)+\\omega^2\\bigl(|1001\\rangle+|0110\\rangle\\bigr)\\right),\\qquad \\omega=e^{2\\pi i/3}.$$",
+      "title": "Higuchi–Sudbery 四量子比特纯态的平均双比特约化熵最大值问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200923-CFCD-HiguchiSudberyFourQubitAverageEntropyMaximum",
+  "review_scope": {
+    "boundary_cases": "Zero spectral terms are included through the continuous extension. Product states and singular reduced states are in the quantifier domain.",
+    "correspondence": {
+      "conclusion": "Every admissible state obeys the displayed upper bound. The explicitly specified normalized state attains exactly that value.",
+      "correspondence": "The complementary marginals of a pure state have equal entropies. The three retained cut entropies thus give the six-pair average of the original problem.",
+      "definitions": "The finite amplitude vector defines three partial traces through explicit computational-basis cuts. Their Hermitian spectra yield the von Neumann entropies in bits.",
+      "hypotheses": "The four labelled parties each have local dimension two. The same pure state under all three cuts is normalized by its squared amplitude sum.",
+      "reviewer": "site-review-PpjD0aePbJsJWDy7agb2CFHb36-Gb82-yamrfwZmQ7s",
+      "scope": "The original global maximization and explicit attainment form the full target. The separate question about simultaneous maximal mixing appears in Sections One and Two.",
+      "source_statement": "Section Three of the original Higuchi and Sudbery paper asks for the greatest possible average two-qubit marginal entropy of a pure four-qubit state."
+    },
+    "dependencies": "The Lean target uses Mathlib finite sums, matrices, complex operations, Hermitian eigenvalues and real logarithms. The cited earlier solution is a separate proof contribution.",
+    "domains": "Sixteen complex amplitudes parametrize the labelled pure states. The retained and traced indices each range over four binary pairs and the entropy lands in the real numbers.",
+    "nonvacuity": "A computational basis ket satisfies the domain hypothesis. The explicit Higuchi–Sudbery vector satisfies normalization and attains the proposed bound.",
+    "preparer": "site-publication-06b45b0e4ea1b1bf246cb122183cb5d079b2bacc",
+    "reviewer": "site-review-PpjD0aePbJsJWDy7agb2CFHb36-Gb82-yamrfwZmQ7s",
+    "source_sha256": "8f63190fbb9c2e7f77077d6a20b4f6fe442b0bfd3b4e231ae965be30b4a9e829",
+    "target_digest": "095a85e6b7ef99038eca923f9a4eecf4d8bfc956046f536f366ba7ee10af6d3a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Higuchi",
+      "A. Sudbery"
+    ],
+    "locator": "Section three, page five, opening two paragraphs and the displayed average. The authors report that they could not solve the problem analytically. The candidate state is displayed on page five. Its entropy is computed immediately after equation three point one on page six.",
+    "path": "README.md",
+    "prior_credit": "Higuchi and Sudbery posed the global maximization problem, computed the candidate value after equation three point one, proved stationarity and reported numerical evidence. The cited fixed Trureturing theorem proves the universal upper bound and exact attainment at that state.",
+    "revision": "06b45b0e4ea1b1bf246cb122183cb5d079b2bacc",
+    "sha256": "8f63190fbb9c2e7f77077d6a20b4f6fe442b0bfd3b4e231ae965be30b4a9e829"
+  },
+  "source_digest": "8f63190fbb9c2e7f77077d6a20b4f6fe442b0bfd3b4e231ae965be30b4a9e829",
+  "sources": {
+    "README.md": {
+      "sha256": "8f63190fbb9c2e7f77077d6a20b4f6fe442b0bfd3b4e231ae965be30b4a9e829"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- Flattenings for AB|CD, AC|BD, and AD|BC in computational basis order. -/\ndef hs4CutIndex (cut : Fin 3) : Matrix (Fin 4) (Fin 4) (Fin 16) :=\n  ![!![0, 1, 2, 3; 4, 5, 6, 7; 8, 9, 10, 11; 12, 13, 14, 15],\n    !![0, 1, 4, 5; 2, 3, 6, 7; 8, 9, 12, 13; 10, 11, 14, 15],\n    !![0, 2, 4, 6; 1, 3, 5, 7; 8, 10, 12, 14; 9, 11, 13, 15]] cut\n\ndef hs4Flatten (z : Fin 16 → ℂ) (cut : Fin 3) : Matrix (Fin 4) (Fin 4) ℂ :=\n  fun r b => z (hs4CutIndex cut r b)\n\n/-- Trace the rank-one density matrix over the complementary pair. -/\nnoncomputable def hs4Marginal (z : Fin 16 → ℂ) (cut : Fin 3) : Matrix (Fin 4) (Fin 4) ℂ :=\n  fun r s => ∑ b, hs4Flatten z cut r b * star (hs4Flatten z cut s b)\n\nprivate theorem hs4MarginalHermitian (z : Fin 16 → ℂ) (cut : Fin 3) :\n    (hs4Marginal z cut).IsHermitian := by\n  have hGram : hs4Marginal z cut = hs4Flatten z cut * (hs4Flatten z cut)ᴴ := by\n    ext r s\n    simp [hs4Marginal, Matrix.mul_apply, Matrix.conjTranspose_apply]\n  rw [hGram]\n  exact (Matrix.posSemidef_self_mul_conjTranspose _).isHermitian\n\n/-- Average of the three marginal von Neumann entropies in bits. -/\nnoncomputable def hs4AverageEntropy (z : Fin 16 → ℂ) : ℝ :=\n  (∑ cut, ∑ i, Real.negMulLog ((hs4MarginalHermitian z cut).eigenvalues i)) /\n    (3 * Real.log 2)\n\nnoncomputable def hs4Phase (d : ℕ) : ℂ :=\n  Complex.exp ((2 * Real.pi / d : ℝ) * Complex.I)\n\n/-- The Higuchi–Sudbery vector in the basis indexed by 8a + 4b + 2c + d. -/\nnoncomputable def hs4M4 (i : Fin 16) : ℂ :=\n  1 / (Real.sqrt 6 : ℂ) *\n    (if i = 3 ∨ i = 12 then 1\n     else if i = 5 ∨ i = 10 then hs4Phase 3\n     else if i = 6 ∨ i = 9 then (hs4Phase 3)^2\n     else 0)\n\ndef wishpool_target_prop : Prop :=\n  (∀ (z : Fin 16 → ℂ), (∑ i, Complex.normSq (z i)) = 1 →\n    hs4AverageEntropy z ≤ 1 + (1/2) * Real.logb 2 3) ∧\n  (∃ _ : (∑ i, Complex.normSq (hs4M4 i)) = 1,\n    hs4AverageEntropy hs4M4 = 1 + (1/2) * Real.logb 2 3)\n",
+    "state": "preparing",
+    "target_digest": "095a85e6b7ef99038eca923f9a4eecf4d8bfc956046f536f366ba7ee10af6d3a"
+  },
+  "target_id": "proposition"
+}

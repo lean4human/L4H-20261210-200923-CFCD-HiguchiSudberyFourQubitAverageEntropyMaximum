@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero coordinates are allowed. The zero vector fails the normalization hypothesis.",
+      "clause": "unit-state-domain",
+      "conclusion": "Every vector satisfying this normalization is covered by the upper bound in the first conjunct.",
+      "definitions": "The four ordered binary labels enumerate the tensor computational basis and give exactly sixteen coordinates.",
+      "dependencies": "The finite sum and squared moduli use the ordinary finite-dimensional complex Hilbert space norm.",
+      "hypotheses": "The sum of the squared complex moduli equals one. This is the unit norm condition on the ket.",
+      "nonvacuity": "A computational basis ket and the explicit Higuchi–Sudbery ket both satisfy the state condition.",
+      "quantifiers": "The universal quantifier ranges over every function from sixteen indices to the complex numbers.",
+      "scope_and_credit": "Higuchi and Sudbery pose the average maximization over four-qubit pure states in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank-deficient reduced states, including the rank-one reductions of a product state, are allowed.",
+      "clause": "partial-traces",
+      "conclusion": "The three explicit index tables give the corresponding reduced density matrices by tracing out the complementary pair.",
+      "definitions": "Each complementary binary pair contributes one product of a flattened amplitude with the conjugate of a second amplitude.",
+      "dependencies": "The computational-basis bit order, conjugation and the finite sum realize the partial trace in Equation One Point Seven.",
+      "hypotheses": "The full state is the same normalized pure four-qubit ket for all three cuts.",
+      "nonvacuity": "A basis ket already yields three well-defined positive semidefinite trace-one marginals.",
+      "quantifiers": "Each retained crossing pair is one of AB, AC and AD. Matrix entries range over the four retained basis indices.",
+      "scope_and_credit": "Equation One Point Seven of the original Higuchi and Sudbery paper gives the reduced density matrix definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The continuous entropy summand is zero at a zero eigenvalue and also zero at an eigenvalue equal to one.",
+      "clause": "entropy-in-bits",
+      "conclusion": "Summing the resulting spectral terms gives the same von Neumann entropy as the logarithm of the density matrix under the trace.",
+      "definitions": "The conjugate-transpose Gram form gives a Hermitian marginal. The summand is the negative natural logarithm term, with division by the natural logarithm of two to give bits.",
+      "dependencies": "The Gram identity supplies a Hermitian matrix. Its real eigenvalues and the logarithm conversion give the spectral entropy in bits.",
+      "hypotheses": "A normalized input gives positive semidefinite trace-one marginals and therefore real eigenvalues between zero and one.",
+      "nonvacuity": "A product basis ket gives a zero entropy example. The candidate has positive entropy and full-rank marginals.",
+      "quantifiers": "For each cut the sum ranges over four spectral entries, counted with multiplicity.",
+      "scope_and_credit": "Higuchi and Sudbery define the density-operator entropy in bits in Equation One Point Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An absent Schmidt coefficient contributes zero entropy to both sides, so the identity also holds on rank-deficient states.",
+      "clause": "complementary-pairs",
+      "conclusion": "The sum over all six pairs counts each cut entropy twice. Dividing by six gives the three-cut sum divided by three in Lean.",
+      "definitions": "Each flattening for a two-versus-two cut expresses a bipartite pure-state coefficient matrix.",
+      "dependencies": "The Schmidt spectrum identity for a bipartite pure state justifies the source-to-target change of average.",
+      "hypotheses": "Purity guarantees the two reduced states of a cut have the same Schmidt spectrum. Both retained spaces have dimension four.",
+      "nonvacuity": "Even a product ket gives both averages, and the candidate gives their common positive value.",
+      "quantifiers": "The six labelled pairs split into three complementary pairs of subsystems for any admissible input.",
+      "scope_and_credit": "The opening display of Section Three of the original paper explicitly makes this reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement covers singular marginals and allows equality. It applies at every point of the unit sphere.",
+      "clause": "average-and-global-bound",
+      "conclusion": "The first conjunct gives a global upper bound of one plus half the base-two logarithm of three, with the same inequality direction as the display.",
+      "definitions": "The Lean average is the sum of the three base-two marginal entropies divided by three.",
+      "dependencies": "This clause uses the three-cut entropy definition and the base-two real logarithm in the target.",
+      "hypotheses": "The three marginals come from the same normalized pure state with four labelled qubits.",
+      "nonvacuity": "The explicit candidate is admissible and the second conjunct supplies equality at the claimed bound.",
+      "quantifiers": "One universal quantifier covers all sixteen-amplitude vectors and a normalization hypothesis selects the admissible vectors.",
+      "scope_and_credit": "The original paper asks for this global maximum and gives the candidate value. The cited fixed Trureturing theorem establishes the universal bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ten omitted basis coefficients are zero. Each of the six listed coefficients has positive magnitude.",
+      "clause": "explicit-candidate",
+      "conclusion": "The coefficient function is the literal Higuchi–Sudbery ket in the displayed representative.",
+      "definitions": "The unit, first-phase and squared-phase coefficients occupy index pairs three and twelve, five and ten, and six and nine. They have common magnitude the reciprocal square root of six.",
+      "dependencies": "The finite case split, real square root and complex exponential encode the displayed ket.",
+      "hypotheses": "The computational basis uses the ordering of the four labelled qubits. The phase is the exponential of two pi times the imaginary unit divided by three.",
+      "nonvacuity": "Six equal squared magnitudes of one sixth sum to one, giving a normalized representative.",
+      "quantifiers": "The definition specifies the candidate amplitude for every one of the sixteen ordered basis indices.",
+      "scope_and_credit": "Section Three on page five of the original paper gives the same representative and discusses its conjugate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reduced states of the candidate each have an eigenvalue one half and three eigenvalues one sixth.",
+      "clause": "exact-attainment",
+      "conclusion": "The equality and the universal upper bound together identify the attainable global maximum.",
+      "definitions": "Equality uses the same three-cut entropy and the same candidate constant as in the universal bound.",
+      "dependencies": "Equation Three Point One and the ensuing candidate entropy calculation identify the right-hand side of the equality.",
+      "hypotheses": "The witness requires the squared magnitudes of the fixed Higuchi–Sudbery ket to sum to one.",
+      "nonvacuity": "The explicit normalized candidate witnesses attainment, as shown by the spectrum in the source.",
+      "quantifiers": "The second conjunct asks for the normalization witness of the displayed ket and exact equality there.",
+      "scope_and_credit": "The original paper computes the exact candidate value. The fixed Trureturing result proves attainment together with the global bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "00ce0f643573181a34906fa18061ba01ed16ebe45d4773407a7efc06113f76e5",
+  "repository": "lean4human/L4H-20261210-200923-CFCD-HiguchiSudberyFourQubitAverageEntropyMaximum",
+  "reviewer_operation": "site-review-PpjD0aePbJsJWDy7agb2CFHb36-Gb82-yamrfwZmQ7s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation One Point Seven identifies the partial trace and entropy in bits. The opening of Section Three asks for the global maximum and equates the six-pair and three-cut averages. Page five displays the candidate and the calculation after Equation Three Point One gives its exact entropy. The Lean target covers all normalized pure four-qubit states and includes both the universal upper bound and normalized equality at that candidate. The authors establish the candidate value and stationarity. The fixed Trureturing result establishes the global assertion.",
+  "source_digest": "8f63190fbb9c2e7f77077d6a20b4f6fe442b0bfd3b4e231ae965be30b4a9e829",
+  "target_id": "proposition"
+}

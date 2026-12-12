@@ -24,6 +24,30 @@
           "value": "这个最优上界刻画了同一个四量子比特纯态在三种二对二划分下平均可达到的纠缠程度。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero spectral terms are included through the continuous extension. Product states and singular reduced states are in the quantifier domain.",
+        "correspondence": {
+          "conclusion": "Every admissible state obeys the displayed upper bound. The explicitly specified normalized state attains exactly that value.",
+          "correspondence": "The complementary marginals of a pure state have equal entropies. The three retained cut entropies thus give the six-pair average of the original problem.",
+          "definitions": "The finite amplitude vector defines three partial traces through explicit computational-basis cuts. Their Hermitian spectra yield the von Neumann entropies in bits.",
+          "hypotheses": "The four labelled parties each have local dimension two. The same pure state under all three cuts is normalized by its squared amplitude sum.",
+          "reviewer": "site-review-PpjD0aePbJsJWDy7agb2CFHb36-Gb82-yamrfwZmQ7s",
+          "scope": "The original global maximization and explicit attainment form the full target. The separate question about simultaneous maximal mixing appears in Sections One and Two.",
+          "source_statement": "Section Three of the original Higuchi and Sudbery paper asks for the greatest possible average two-qubit marginal entropy of a pure four-qubit state."
+        },
+        "dependencies": "The Lean target uses Mathlib finite sums, matrices, complex operations, Hermitian eigenvalues and real logarithms. The cited earlier solution is a separate proof contribution.",
+        "domains": "Sixteen complex amplitudes parametrize the labelled pure states. The retained and traced indices each range over four binary pairs and the entropy lands in the real numbers.",
+        "evidence": {
+          "audit_sha256": "21ac63cd99b05db5525ac6090602db8f5d9e6ec1bf6f20635685f2450302c265",
+          "owner_pull_request": 1,
+          "proposal_sha256": "00ce0f643573181a34906fa18061ba01ed16ebe45d4773407a7efc06113f76e5"
+        },
+        "nonvacuity": "A computational basis ket satisfies the domain hypothesis. The explicit Higuchi–Sudbery vector satisfies normalization and attains the proposed bound.",
+        "preparer": "site-publication-06b45b0e4ea1b1bf246cb122183cb5d079b2bacc",
+        "reviewer": "site-review-PpjD0aePbJsJWDy7agb2CFHb36-Gb82-yamrfwZmQ7s",
+        "source_sha256": "8f63190fbb9c2e7f77077d6a20b4f6fe442b0bfd3b4e231ae965be30b4a9e829",
+        "target_digest": "095a85e6b7ef99038eca923f9a4eecf4d8bfc956046f536f366ba7ee10af6d3a"
+      },
       "source": {
         "authors": [
           "A. Higuchi",
@@ -35,7 +59,7 @@
         "revision": "06b45b0e4ea1b1bf246cb122183cb5d079b2bacc",
         "sha256": "8f63190fbb9c2e7f77077d6a20b4f6fe442b0bfd3b4e231ae965be30b4a9e829"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "095a85e6b7ef99038eca923f9a4eecf4d8bfc956046f536f366ba7ee10af6d3a"
     }
   }
