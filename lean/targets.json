@@ -20,7 +20,7 @@
         },
         "zh": {
           "statement": "设 $|\\psi\\rangle$ 为四个有标号量子比特 $A,B,C,D$ 的任意归一化纯态。对每一对 $XY$，记其约化密度矩阵为 $\\rho_{XY}$，其以比特为单位的冯·诺伊曼熵为 $S(\\rho_{XY})$。求平均熵的最大值。按 Higuchi 和 Sudbery 给出的候选态所确定的精确形式，证明\n\n$$\\frac{S(\\rho_{AB})+S(\\rho_{AC})+S(\\rho_{AD})}{3}\\le 1+\\frac12\\log_2 3.$$\n\n下面的归一化 Higuchi–Sudbery 态 $|M_4\\rangle$ 达到此值。\n\n$$|M_4\\rangle=\\frac{1}{\\sqrt{6}}\\left(|0011\\rangle+|1100\\rangle+\\omega\\bigl(|1010\\rangle+|0101\\rangle\\bigr)+\\omega^2\\bigl(|1001\\rangle+|0110\\rangle\\bigr)\\right),\\qquad \\omega=e^{2\\pi i/3}.$$",
-          "title": "Higuchi–Sudbery 四量子比特纯态的双比特约化熵最大值问题",
+          "title": "Higuchi–Sudbery 四量子比特纯态的平均双比特约化熵最大值问题",
           "value": "这个最优上界刻画了同一个四量子比特纯态在三种二对二划分下平均可达到的纠缠程度。"
         }
       },
@@ -29,11 +29,11 @@
           "A. Higuchi",
           "A. Sudbery"
         ],
-        "locator": "arXiv:quant-ph/0005013v2, §3, p. 5, opening two paragraphs and displayed average. “We have not been able to solve this problem analytically.” The definition of M₄ follows on p. 5, and its value is calculated from Eq. (3.1) on p. 6.",
+        "locator": "Section three, page five, opening two paragraphs and the displayed average. The authors report that they could not solve the problem analytically. The candidate state is displayed on page five. Its entropy is computed immediately after equation three point one on page six.",
         "path": "README.md",
-        "prior_credit": "Higuchi and Sudbery posed the global maximization, computed the candidate value from Eq. (3.1), proved stationarity, and reported numerical evidence. The cited fixed Trureturing theorem proves the global upper bound and exact attainment.",
-        "revision": "fb10bc585edf1cd70d8175e06bb94aafd5a4b578",
-        "sha256": "1ff68e554e8660cc7c4cf1265a58f48f064b3c8801e24ebd8dc02b3547f034cd"
+        "prior_credit": "Higuchi and Sudbery posed the global maximization problem, computed the candidate value after equation three point one, proved stationarity and reported numerical evidence. The cited fixed Trureturing theorem proves the universal upper bound and exact attainment at that state.",
+        "revision": "06b45b0e4ea1b1bf246cb122183cb5d079b2bacc",
+        "sha256": "8f63190fbb9c2e7f77077d6a20b4f6fe442b0bfd3b4e231ae965be30b4a9e829"
       },
       "state": "preparing",
       "target_digest": "095a85e6b7ef99038eca923f9a4eecf4d8bfc956046f536f366ba7ee10af6d3a"
